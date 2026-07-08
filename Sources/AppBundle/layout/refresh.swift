@@ -155,6 +155,7 @@ enum OptimalHideCorner {
 @MainActor
 private func layoutWorkspaces() async throws {
     if !TrayMenuModel.shared.isEnabled {
+        WindowBorderManager.shared.hideAll() // Fork-only: clear window borders when disabled
         for workspace in Workspace.all {
             workspace.allLeafWindowsRecursive.forEach { ($0 as! MacWindow).unhideFromCorner() } // todo as!
             try await workspace.layoutWorkspace() // Unhide tiling windows from corner
@@ -199,6 +200,8 @@ private func layoutWorkspaces() async throws {
             try await (window as! MacWindow).hideInCorner(corner) // todo as!
         }
     }
+
+    await refreshWindowBorders() // Fork-only: keep window borders in sync with the new layout
 }
 
 @MainActor

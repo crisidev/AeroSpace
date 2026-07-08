@@ -61,6 +61,7 @@ struct Config: ConvenienceMutable {
     var modes: [String: Mode] = [:]
     var onWindowDetected: [WindowDetectedCallback] = []
     var onModeChanged: Shell<any Command> = .empty
+    var border: WindowBorderConfig = .default // Fork-only: native window borders (see parseWindowBorder.swift)
 }
 
 struct FocusFollowsMouse: ConvenienceMutable {

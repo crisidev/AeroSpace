@@ -80,6 +80,26 @@ gaps.outer.bottom =     0
 gaps.outer.top =        0
 gaps.outer.right =      0
 
+# Fork-only feature (not in upstream AeroSpace): draw a colored border around every visible
+# window, with distinct colors for the focused (active) window and the rest (inactive).
+# Colors use the 0xAARRGGBB format (same as JankyBorders).
+# macOS does not expose a per-window corner radius, so 'radius' is a single global value to
+# tune; 'inset' pulls the stroke into the window so the window's own rounded corner hides any
+# radius mismatch. 'opacity' (0-100) multiplies the color alpha.
+# Fallback value (if you omit the keys): border.enabled = false (and the values below).
+border.enabled =        false
+border.active-color =   '0xffe1e3e4'
+border.inactive-color = '0xff494d64'
+border.width =          4              # thickness in points
+border.radius =         10             # corner radius in points
+border.inset =          0              # 0 = border fully outside the window
+border.opacity =        100            # 0-100, multiplies the color alpha
+# Optional gradient border. When enabled with >= 2 valid colors it overrides the solid color.
+border.gradient.enabled =         false
+border.gradient.active-colors =   []
+border.gradient.inactive-colors = []
+border.gradient.angle =           45   # degrees
+
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 # 'main' binding mode must be always presented
