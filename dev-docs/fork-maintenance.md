@@ -8,6 +8,8 @@ stays easy to sync with upstream `nikitabobko/AeroSpace`.
 > value). This is intentionally a fork-only feature. See the reference community PR
 > `nikitabobko/AeroSpace#2107` for the original (focused-window-only) blueprint.
 
+I might try in the future to upstream this work.
+
 ## Design principle: keep the upstream diff tiny
 
 Everything is built to minimize merge conflicts with `upstream/main`:
